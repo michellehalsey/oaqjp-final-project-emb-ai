@@ -1,3 +1,5 @@
+"""Flask web application for emotion detection."""
+
 from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
 
@@ -6,11 +8,13 @@ app = Flask(__name__)
 
 @app.route("/")
 def render_index_page():
+    """Render the application's home page."""
     return render_template("index.html")
 
 
 @app.route("/emotionDetector")
 def sent_analyzer():
+    """Analyze the submitted text and return its emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
     result = emotion_detector(text_to_analyze)
 
@@ -19,15 +23,10 @@ def sent_analyzer():
 
     return (
         "For the given statement, the system response is "
-        "'anger': {}, 'disgust': {}, 'fear': {}, 'joy': {} and "
-        "'sadness': {}. The dominant emotion is {}."
-    ).format(
-        result["anger"],
-        result["disgust"],
-        result["fear"],
-        result["joy"],
-        result["sadness"],
-        result["dominant_emotion"],
+        f"'anger': {result['anger']}, 'disgust': {result['disgust']}, "
+        f"'fear': {result['fear']}, 'joy': {result['joy']} and "
+        f"'sadness': {result['sadness']}. "
+        f"The dominant emotion is {result['dominant_emotion']}."
     )
 
 
